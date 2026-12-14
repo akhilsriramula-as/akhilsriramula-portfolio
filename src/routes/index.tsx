@@ -1,23 +1,52 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { BackToTop, Contact, Footer } from "@/components/portfolio/Contact";
+import { Hero } from "@/components/portfolio/Hero";
+import { Navbar } from "@/components/portfolio/Navbar";
+import { Projects } from "@/components/portfolio/Projects";
+import { PROFILE } from "@/lib/site-data";
+import { About, Education, Experience, Services, Skills } from "@/components/portfolio/Sections";
+
+const TITLE = "Sriramula Akhil | Data Analyst, Power BI, Tableau & SQL Portfolio";
+const DESCRIPTION =
+  "Data Analyst portfolio of Sriramula Akhil: Power BI and Tableau dashboards, SQL analysis, data modeling and analytics projects.";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:type", content: "profile" },
+      { name: "twitter:card", content: "summary_large_image" },
+      ...(PROFILE.photoUrl?.startsWith("https://")
+        ? [
+            { property: "og:image", content: PROFILE.photoUrl },
+            { name: "twitter:image", content: PROFILE.photoUrl },
+          ]
+        : []),
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="min-h-screen overflow-x-clip">
+      <Navbar />
+      <main>
+        <Hero />
+        <About />
+        <Education />
+        <Experience />
+        <Skills />
+        <Services />
+        <Projects />
+        <Contact />
+      </main>
+      <Footer />
+      <BackToTop />
     </div>
   );
 }

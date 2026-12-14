@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All portfolio copy, links and asset URLs live in `src/lib/site-data.ts`; components only lay it out. Why: content changes often and must stay in one place.
+- A missing asset or link is `null` in `site-data.ts` and the UI renders a "coming soon" state for it. Why: the owner forbids invented content.
+- The contact form saves through `submitContact` (`src/lib/contact.functions.ts`) into `contact_submissions` with the admin client, then calls `notifyOwner`; the table has no visitor policies. Why: visitors must never read submissions.
+- The site is one dark theme defined on `:root` in `src/styles.css`; there is no light mode. Why: the design brief is dark-only.
+- Looping animations use the `anim-*` classes in `src/styles.css`, which switch off under `prefers-reduced-motion`. Why: accessibility.
