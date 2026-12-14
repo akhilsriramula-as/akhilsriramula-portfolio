@@ -1,5 +1,6 @@
 import {
   Bot,
+  Boxes,
   Briefcase,
   Brush,
   CalendarDays,
@@ -9,9 +10,11 @@ import {
   Code2,
   Database,
   FileSpreadsheet,
+  GitBranch,
   GraduationCap,
   Network,
   Search,
+  Sparkles,
   Target,
   type LucideIcon,
 } from "lucide-react";
@@ -40,6 +43,9 @@ const ICONS: Record<string, LucideIcon> = {
   pie: ChartPie,
   report: FileSpreadsheet,
   target: Target,
+  library: Boxes,
+  ai: Sparkles,
+  git: GitBranch,
 };
 const iconFor = (key: string): LucideIcon => ICONS[key] ?? ChartColumn;
 

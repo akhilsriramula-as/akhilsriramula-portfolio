@@ -117,30 +117,50 @@ function ProjectCard({ project, featured }: { project: Project; featured: boolea
         featured && "lg:flex-row",
       )}
     >
-      <div
-        className={cn(
-          "bg-brand-soft relative aspect-video shrink-0 overflow-hidden border-border",
-          featured ? "border-b lg:aspect-auto lg:w-[42%] lg:border-r lg:border-b-0" : "border-b",
-        )}
-      >
-        {project.screenshotUrl ? (
-          <img
-            src={project.screenshotUrl}
-            alt={`${project.title} dashboard`}
-            loading="lazy"
-            className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
-          />
-        ) : (
-          <>
-            <div className="absolute inset-0 p-6 transition-transform duration-500 group-hover:scale-105">
-              <Art kind={project.art} />
-            </div>
-            <span className="absolute bottom-3 left-3 rounded-full bg-background/70 px-3 py-1 text-[11px] text-muted-foreground">
-              Illustration · dashboard screenshot coming soon
-            </span>
-          </>
-        )}
-      </div>
+      {project.screenshots.length > 0 ? (
+        <div
+          className={cn(
+            "bg-brand-soft grid shrink-0 content-center gap-3 border-b border-border p-3 sm:grid-cols-2",
+            featured && "lg:w-[42%] lg:grid-cols-1 lg:border-r lg:border-b-0",
+          )}
+        >
+          {project.screenshots.map((shot) => (
+            <a
+              key={shot.url}
+              href={shot.url}
+              target="_blank"
+              rel="noreferrer"
+              className="group/shot relative block overflow-hidden rounded-2xl border border-border"
+            >
+              <img
+                src={shot.url}
+                alt={`${project.title} dashboard: ${shot.caption}`}
+                loading="lazy"
+                width={1325}
+                height={745}
+                className="aspect-video w-full object-cover transition-transform duration-500 group-hover/shot:scale-105"
+              />
+              <span className="absolute bottom-2 left-2 rounded-full bg-background/80 px-3 py-1 text-[11px] font-medium text-foreground">
+                {shot.caption}
+              </span>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <div
+          className={cn(
+            "bg-brand-soft relative aspect-video shrink-0 overflow-hidden border-border",
+            featured ? "border-b lg:aspect-auto lg:w-[42%] lg:border-r lg:border-b-0" : "border-b",
+          )}
+        >
+          <div className="absolute inset-0 p-6 transition-transform duration-500 group-hover:scale-105">
+            <Art kind={project.art} />
+          </div>
+          <span className="absolute bottom-3 left-3 rounded-full bg-background/70 px-3 py-1 text-[11px] text-muted-foreground">
+            Illustration · dashboard screenshot coming soon
+          </span>
+        </div>
+      )}
 
       <div className="flex flex-1 flex-col p-6 sm:p-8">
         <h3 className="text-2xl font-semibold text-foreground">{project.title}</h3>

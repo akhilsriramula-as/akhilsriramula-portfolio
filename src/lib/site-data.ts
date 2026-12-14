@@ -3,6 +3,8 @@
 // "coming soon" state instead of invented content.
 
 import portrait from "@/assets/akhil-portrait.webp.asset.json";
+import financeOverview from "@/assets/finance-dashboard-overview.webp.asset.json";
+import financeProducts from "@/assets/finance-dashboard-product-analysis.webp.asset.json";
 
 export const PROFILE = {
   name: "Sriramula Akhil",
@@ -44,7 +46,7 @@ export const ABOUT = [
 export const STATS = [
   { value: "B.Tech", label: "Information Technology Graduate" },
   { value: "Intern", label: "Data Analyst Intern" },
-  { value: "3", label: "Featured Analytics Projects" },
+  { value: "1", label: "Featured Analytics Project" },
   { value: "Multi", label: "Multiple Analytics Tools" },
 ];
 
@@ -76,12 +78,17 @@ export const EXPERIENCE = {
 
 export const SKILLS = [
   { category: "Programming", icon: "code", items: ["Python"] },
+  {
+    category: "Python Libraries",
+    icon: "library",
+    items: ["Pandas", "NumPy", "Matplotlib", "Seaborn"],
+  },
   { category: "Database", icon: "database", items: ["SQL", "MySQL"] },
   { category: "Data Visualization", icon: "chart", items: ["Power BI", "Tableau"] },
   {
     category: "Data Analytics",
     icon: "search",
-    items: ["Data Cleaning", "Exploratory Data Analysis (EDA)", "Data Analysis"],
+    items: ["Data Cleaning", "Exploratory Data Analysis (EDA)", "Data Analysis", "Data Engineering"],
   },
   {
     category: "Power BI & Data Modeling",
@@ -89,7 +96,12 @@ export const SKILLS = [
     items: ["DAX", "Power Query", "Data Modeling", "Star Schema"],
   },
   { category: "Excel", icon: "report", items: ["Microsoft Excel"] },
-  { category: "Tools", icon: "tools", items: ["Git", "AI Tools"] },
+  {
+    category: "AI",
+    icon: "ai",
+    items: ["AI", "Generative AI", "Prompt Engineering", "AI Tools"],
+  },
+  { category: "Version Control", icon: "git", items: ["Git", "GitHub"] },
 ] as const;
 
 export const SERVICES_INTRO =
@@ -136,6 +148,21 @@ export const SERVICES = [
     title: "KPI Tracking & Analysis",
     text: "Defining and tracking KPIs such as sales and order returns over time.",
   },
+  {
+    icon: "report",
+    title: "Excel Data Analysis & Reporting",
+    text: "Organising, analysing and summarising data in Microsoft Excel for clear reports.",
+  },
+  {
+    icon: "ai",
+    title: "AI-Powered Business Intelligence",
+    text: "Combining AI with BI dashboards and reports to reach insights faster.",
+  },
+  {
+    icon: "tools",
+    title: "Generative AI & RAG Application Development",
+    text: "Building generative AI applications that answer questions from your own documents and data.",
+  },
 ] as const;
 
 export type Project = {
@@ -146,7 +173,7 @@ export type Project = {
   tools: string[];
   projectUrl: string | null;
   repoUrl: string | null;
-  screenshotUrl: string | null;
+  screenshots: { url: string; caption: string }[];
   art: "bars" | "line" | "donut";
 };
 
@@ -184,29 +211,34 @@ export const PROJECTS: Project[] = [
     ],
     projectUrl: null,
     repoUrl: null,
-    screenshotUrl: null,
+    screenshots: [
+      { url: financeOverview.url, caption: "Executive Finance Overview" },
+      { url: financeProducts.url, caption: "Product & Performance Analysis" },
+    ],
     art: "bars",
   },
   {
     title: "E-Commerce Data Analysis",
     subtitle: null,
-    overview: null,
+    overview:
+      "An analysis of e-commerce data that explores sales, orders, products and customer buying behaviour to understand what drives online revenue. Detailed findings, tools used and dashboard screenshots will be added soon.",
     highlights: [],
     tools: [],
     projectUrl: null,
     repoUrl: null,
-    screenshotUrl: null,
+    screenshots: [],
     art: "line",
   },
   {
     title: "Customer Churn Analysis",
     subtitle: null,
-    overview: null,
+    overview:
+      "An analysis of customer data that looks at which customers leave, the patterns behind churn and the factors linked to retention. Detailed findings, tools used and dashboard screenshots will be added soon.",
     highlights: [],
     tools: [],
     projectUrl: null,
     repoUrl: null,
-    screenshotUrl: null,
+    screenshots: [],
     art: "donut",
   },
 ];
