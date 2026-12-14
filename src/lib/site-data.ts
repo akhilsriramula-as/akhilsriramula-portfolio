@@ -88,7 +88,8 @@ export const SKILLS = [
     icon: "network",
     items: ["DAX", "Power Query", "Data Modeling", "Star Schema"],
   },
-  { category: "Tools", icon: "tools", items: ["Microsoft Excel", "Git", "AI Tools"] },
+  { category: "Excel", icon: "report", items: ["Microsoft Excel"] },
+  { category: "Tools", icon: "tools", items: ["Git", "AI Tools"] },
 ] as const;
 
 export const SERVICES_INTRO =
