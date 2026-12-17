@@ -1,4 +1,4 @@
-import { Menu, X } from "lucide-react";
+import { Linkedin, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { NAV, PROFILE } from "@/lib/site-data";
@@ -44,13 +44,13 @@ export function Navbar() {
     >
       <nav
         aria-label="Main"
-        className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 md:h-20 md:px-8"
+        className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-5 md:h-20 md:px-8"
       >
         <a href="#home" className="flex shrink-0 items-center gap-2.5" aria-label="AKHIL, home">
           <span className="grid size-9 place-items-center rounded-xl bg-brand font-display text-lg font-bold text-primary-foreground">
             A
           </span>
-          <span className="font-display text-xl font-bold tracking-[0.18em] text-foreground">
+          <span className="font-display text-lg font-bold tracking-[0.12em] text-foreground sm:text-xl sm:tracking-[0.18em]">
             {PROFILE.logo}
           </span>
         </a>
@@ -74,7 +74,16 @@ export function Navbar() {
           ))}
         </ul>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
+          <a
+            href={PROFILE.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LinkedIn profile"
+            className="linkedin-hover grid size-10 shrink-0 place-items-center rounded-full border border-border text-muted-foreground"
+          >
+            <Linkedin className="size-5" />
+          </a>
           <ResumeButton
             label="Resume"
             className={cn(btnPrimary, "px-4 py-2 sm:px-5 sm:py-2.5")}

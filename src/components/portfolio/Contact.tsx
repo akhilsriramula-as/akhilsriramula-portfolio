@@ -135,7 +135,7 @@ export function Contact() {
   const items = [
     { Icon: Mail, label: "Email", value: PROFILE.email, href: `mailto:${PROFILE.email}` },
     { Icon: Phone, label: "Phone", value: PROFILE.phoneDisplay, href: PROFILE.phoneHref },
-    { Icon: Linkedin, label: "LinkedIn", value: "linkedin.com/in/akhilsriramula", href: PROFILE.linkedin },
+    { Icon: Linkedin, label: "Connect on LinkedIn", value: "linkedin.com/in/akhilsriramula", href: PROFILE.linkedin },
     { Icon: Github, label: "GitHub", value: "github.com/akhilsriramula-as", href: PROFILE.github },
   ];
   return (
@@ -157,7 +157,12 @@ export function Contact() {
                         rel="noreferrer"
                         className="group grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 rounded-2xl border border-border p-3.5 transition-colors hover:border-primary/60 hover:bg-primary/5"
                       >
-                        <span className="bg-brand-soft grid size-11 shrink-0 place-items-center rounded-xl text-primary">
+                        <span
+                          className={cn(
+                            "bg-brand-soft grid size-11 shrink-0 place-items-center rounded-xl text-primary transition-colors duration-300",
+                            Icon === Linkedin && "group-hover:bg-linkedin group-hover:text-white",
+                          )}
+                        >
                           <Icon className="size-5" aria-hidden />
                         </span>
                         <span className="min-w-0">

@@ -183,7 +183,11 @@ export function SocialLinks({ className = "" }: { className?: string }) {
             target={href.startsWith("http") ? "_blank" : undefined}
             rel="noreferrer"
             aria-label={label}
-            className="glass glow-hover grid size-11 place-items-center rounded-full text-muted-foreground hover:text-primary"
+            className={
+              label === "LinkedIn"
+                ? "glass linkedin-hover grid size-11 place-items-center rounded-full text-muted-foreground"
+                : "glass glow-hover grid size-11 place-items-center rounded-full text-muted-foreground hover:text-primary"
+            }
           >
             <Icon className="size-5" />
           </a>
